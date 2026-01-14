@@ -1,0 +1,94 @@
+syntax = "proto3";
+
+package app.v1;
+
+option go_package = "vlad.app.v1;appv1";
+
+import "google/protobuf/empty.proto";
+
+service App {
+  // Users
+  rpc Register(RegisterRequest) returns (google.protobuf.Empty);
+  rpc GetProfile(GetProfileRequest) returns (GetProfileResponse);
+
+  // Habits
+  rpc CreateHabit(CreateHabitRequest) returns (CreateHabitResponse);
+  rpc ListHabits(ListHabitsRequest) returns (ListHabitsResponse);
+  rpc GetHabit(GetHabitRequest) returns (GetHabitResponse);
+  rpc DeleteHabit(DeleteHabitRequest) returns (google.protobuf.Empty);
+
+  // Completion / tracking
+  rpc SetHabitCompletion(SetHabitCompletionRequest) returns (google.protobuf.Empty);
+}
+
+/* =========================
+ * Users
+ * ========================= */
+
+message RegisterRequest {
+  int64 telegram_id = 1;
+  string name = 2;
+  string photo_id = 3;
+}
+
+message GetProfileRequest {
+  int64 telegram_id = 1;
+}
+
+message GetProfileResponse {
+  int64 telegram_id = 1;
+  string name = 2;
+  string photo_id = 3;
+}
+
+/* =========================
+ * Habits
+ * ========================= */
+
+message Habit {
+  int64 id = 1;
+  int64 telegram_id = 2;
+  string title = 3;
+  bool completed_today = 4;
+}
+
+message CreateHabitRequest {
+  int64 telegram_id = 1;
+  string title = 2;
+}
+
+message CreateHabitResponse {
+  int64 habit_id = 1;
+}
+
+message ListHabitsRequest {
+  int64 telegram_id = 1;
+}
+
+message ListHabitsResponse {
+  repeated Habit habits = 1;
+}
+
+message GetHabitRequest {
+  int64 telegram_id = 1;
+  int64 habit_id = 2;
+}
+
+message GetHabitResponse {
+  Habit habit = 1;
+}
+
+message DeleteHabitRequest {
+  int64 telegram_id = 1;
+  int64 habit_id = 2;
+}
+
+/* =========================
+ * Completion / tracking
+ * ========================= */
+
+message SetHabitCompletionRequest {
+  int64 telegram_id = 1;
+  int64 habit_id = 2;
+  bool completed = 3;
+}
